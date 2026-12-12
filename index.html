@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saturday acca</title>
+<meta name="claude:search" content="A weekly football accumulator research page with a running track record of how its picks did for Saturday 3pm kick-offs in the English leagues. Fixtures are ranked by five dots for scoring, conceding, home and away, table position and form, and each one opens to show goal tallies, a standout stat and estimated odds. A second tab holds a practice bet slip with a slider per leg. Black and white, with monospaced data, like a minimal stats app.">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-512.png">
+<meta name="apple-mobile-web-app-title" content="SA3">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#ffffff">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--card:light-dark(#f4f3f1,#1a1a1a);--ink:light-dark(#1b1b1b,#f2f2f2);--mute:light-dark(#9a9a9a,#7a7a7a);--off:light-dark(#dcdbd8,#333);--chip:light-dark(#fff,#262626)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.45 Inter,system-ui,sans-serif;letter-spacing:-.01em;overflow-x:clip}
+.m{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11px;letter-spacing:0}
+button,input{font:inherit;color:inherit}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.wrap{max-width:560px;margin:auto;padding:28px 20px 60px}
+header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:28px}
+header h1{font-size:19px;font-weight:500;margin:0;line-height:1.2}
+header{display:block}header h1{display:grid;grid-template-columns:1fr auto;column-gap:12px}header h1 .r{text-align:right}header h1 .g{color:var(--mute)}
+.tabs{display:flex;gap:6px}
+.tabs button{min-height:36px;padding:0 14px;border-radius:18px;border:0;background:var(--card);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+.tabs b{font-weight:400;opacity:.6;margin-left:4px}
+</style>
+<div class="wrap">
+<header>
+  <h1 id="hd"><span>Saturday Acca.</span><span class="r">3pm.</span><span class="g" id="sub">Sat 12 Dec.</span><span class="g r" id="nfx"></span></h1>
+  <div class="tabs" role="tablist">
+    <button role="tab" id="t-r" aria-selected="true">Research</button>
+    <button role="tab" id="t-s" aria-selected="false">Slip<b class="m" id="tn">0</b></button>
+  </div>
+</header>
+
+<style>
+#research .intro{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.pill{background:var(--card);border-radius:6px;padding:4px 8px}
+details{background:var(--card);border-radius:12px;margin-bottom:6px}
+summary{list-style:none;cursor:pointer;padding:14px 16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center;min-height:44px}
+summary::-webkit-details-marker{display:none}
+.fx{font-size:15px;font-weight:500}
+.fx em{font-style:normal;color:var(--mute);font-weight:400}
+.dots{display:flex;gap:4px;justify-self:end}
+.dots i{width:7px;height:7px;border-radius:50%;background:var(--off)}
+.dots i.y{background:var(--ink)}
+.bet{color:var(--mute)}
+.bet b{color:var(--ink);font-weight:500}
+.added{justify-self:end;color:var(--ink)}
+.body{padding:2px 16px 16px;display:grid;gap:16px}
+.big{display:flex;align-items:baseline;gap:10px}
+.big b{font-size:52px;font-weight:400;letter-spacing:-.04em;line-height:1}
+.big span{color:var(--mute);max-width:24ch;line-height:1.3}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:right;padding:5px 0;font-weight:400}
+th:first-child,td:first-child{text-align:left}
+thead th{color:var(--mute)}
+tbody tr{border-top:1px solid var(--off)}
+.f{letter-spacing:.15em}
+.boxes{display:grid;gap:4px}
+.boxes div{display:flex;gap:8px;align-items:baseline}
+.boxes div.n{color:var(--mute)}
+.boxes i{width:7px;height:7px;border-radius:50%;background:var(--off);flex:none;transform:translateY(-1px)}
+.boxes div:not(.n) i{background:var(--ink)}
+.mk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.mk span{background:var(--chip);border-radius:6px;padding:6px 8px;display:grid}
+.mk span u{text-decoration:none;color:var(--mute)}
+.why{margin:0;color:var(--ink)}
+.brave{color:var(--mute)}
+.add{min-height:44px;border-radius:22px;border:0;background:var(--ink);color:var(--bg);cursor:pointer}
+.add.on{background:none;border:1px solid var(--ink);color:var(--ink)}
+.score{display:flex;align-items:center;gap:8px;justify-self:end;font-size:12px}
+.bars{display:flex;gap:2px;align-items:flex-end;height:14px}
+.bars i{width:4px;height:14px;background:var(--off);border-radius:1px;display:flex;align-items:flex-end;overflow:hidden}
+.bars b{display:block;width:100%;background:var(--ink)}
+.boxes{display:grid;gap:10px}
+.boxes div{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;align-items:center}
+.lab{background:var(--chip);border-radius:6px;padding:4px 7px;text-transform:uppercase;font-size:10px;letter-spacing:.04em}
+.meter{height:3px;background:var(--off);border-radius:2px;overflow:hidden}
+.meter b{display:block;height:100%;background:var(--ink)}
+.boxes .t{grid-column:1/-1;color:var(--mute);padding-left:7px}
+.tabs,.add,#slip,.added{display:none!important}
+.mk em{font-style:normal;font-size:15px;color:var(--ink)}
+.add{border-radius:4px!important;letter-spacing:.08em}
+.tal{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:-6px}
+.tal span{background:var(--chip);border-radius:8px;padding:10px 12px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.tal em{font-style:normal;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tal b{font:400 26px/1 Inter,sans-serif;letter-spacing:-.03em}
+th+th,td+td{padding-left:14px}
+.trh{font-size:19px;font-weight:500;margin:36px 0 14px;line-height:1.2}
+.trh span{display:block;color:var(--mute)}
+.trb{background:var(--card);border-radius:12px;padding:16px;display:grid;gap:12px}
+.trb .big b{font-size:52px}
+.trm{display:flex;gap:6px;flex-wrap:wrap}
+.wk{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--off);padding-top:8px}
+.foot{color:var(--mute);margin-top:20px;line-height:1.6}
+</style>
+<section id="research">
+  <div class="intro m" id="intro"></div>
+  <div id="list"></div>
+  <h2 class="trh">Track record.<span id="trs">Graded every Saturday.</span></h2>
+  <div id="track"></div>
+  <p class="foot m">Score out of 5 across goals scored, goals conceded, home and away, table and form. Form measures goals for goal bets, results for win bets. Odds are model estimates and run a touch short of a bookie, so Sky usually pays a bit more. Form reads oldest to latest.</p>
+</section>
+
+<style>
+#slip[hidden]{display:none}
+.hero{margin:20px 0 10px}
+.hero b{font-size:clamp(72px,22vw,112px);font-weight:400;letter-spacing:-.05em;line-height:.95;display:block}
+.leg{background:var(--card);border-radius:12px;padding:14px 16px;margin-bottom:6px;display:grid;gap:6px}
+.lh{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.lh button{background:none;border:0;color:var(--mute);min-height:36px;cursor:pointer}
+.lm{display:flex;justify-content:space-between}
+input[type=range]{width:100%;height:36px;accent-color:var(--ink)}
+.stk{display:flex;gap:8px;align-items:center;margin-top:14px;flex-wrap:wrap}
+.stk input{width:80px;height:40px;border-radius:8px;border:0;background:var(--card);padding:0 10px;font-size:16px}
+.stk button{height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--off);background:none;cursor:pointer}
+.empty{color:var(--mute)}
+</style>
+<section id="slip" hidden>
+  <div class="hero"><b id="ret">£0</b></div>
+  <div class="intro m" id="sinfo" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px"></div>
+  <div id="legs"></div>
+  <div class="stk"><label for="stake" class="m">Stake £</label><input id="stake" type="number" min="0.5" step="0.5" value="3" inputmode="decimal"><button id="clr" class="m">Clear slip</button></div>
+</section>
+</div>
+<script>
+{
+const WEEK='2026-12-12';
+const DATE='Sat 12 Dec';
+const TABLES='5–11 Dec';
+// league average goals scored per team per game
+const AVG={PL:1.375,CH:1.415,L1:1.388,L2:1.345};
+const LN={PL:'Premier League',CH:'Championship',L1:'League One',L2:'League Two'};
+// [name,pos,P,GF,GA,venueP,venueGF,venueGA,form oldest→latest,last-6 scores 'for-against']  home side uses home record, away side uses away record
+const FX=[
+['L2',['Barnet',1,17,34,21,9,20,11,'DWDWDW','3-1 1-1 2-1 0-0 1-2 3-0'],['Northampton',19,18,14,18,9,7,11,'LDWDLL','0-1 1-1 3-2 1-1 0-3 0-1']],
+['L2',['Bristol Rovers',18,18,21,28,9,12,13,'DLLWLD','0-0 1-3 0-2 3-0 1-3 0-0'],['Accrington',15,18,27,25,9,13,14,'WDLDDL','5-0 1-1 2-4 1-1 1-1 0-2']],
+['L2',['Cheltenham',13,18,27,32,9,15,15,'WWLLLL','1-0 1-3 0-1 0-3 3-1 1-2'],['Crewe',9,18,26,25,9,10,12,'LDDDLW','1-5 1-1 2-2 3-3 2-3 2-0']],
+['L2',['Crawley',22,17,17,25,9,8,16,'WWDDLW','1-0 2-1 0-0 0-0 0-3 2-0'],['Newport',14,18,28,24,9,10,16,'LWDWLD','0-1 4-1 2-2 2-0 2-3 2-2']],
+['L2',['Exeter',11,18,13,11,9,9,2,'WLWDDL','2-1 1-2 1-0 1-1 0-0 0-1'],['Rochdale',16,18,23,32,9,11,17,'DLLLLW','0-5 2-4 0-1 2-3 2-1 2-1']],
+['L2',['Fleetwood',12,18,22,21,9,12,6,'LWWLDW','1-2 3-1 1-0 1-2 1-1 1-0'],['Swindon',20,18,16,26,9,3,13,'DWLLLL','0-0 2-1 1-4 0-2 0-2 0-1']],
+['L2',['Oldham',23,18,17,27,9,12,9,'LWLDLD','0-1 1-0 1-2 1-1 0-5 0-0'],['Gillingham',8,18,26,25,9,14,13,'DLWLDW','1-4 2-1 0-2 3-3 2-1 1-0']],
+['L2',['Rotherham',24,17,23,28,8,18,15,'DDLDWL','2-2 3-3 1-2 0-0 5-0 0-3'],['Walsall',6,17,26,16,9,13,8,'LWDWDL','2-4 3-1 0-0 3-0 2-2 0-2']],
+['L2',['Salford',2,18,29,21,9,11,7,'WWWDDL','4-2 2-1 1-1 1-1 1-2 1-2'],['Colchester',21,17,18,24,9,8,17,'LLWLWL','0-2 1-3 2-0 1-2 2-1 1-2']],
+['L2',['Shrewsbury',17,18,22,34,9,11,12,'WDLWLL','3-3 1-2 2-1 1-4 1-3 1-4'],['Port Vale',10,17,22,21,8,6,13,'WWLDWW','4-2 4-2 1-2 1-1 3-2 3-0']],
+['L1',['Bradford',6,17,18,13,9,12,8,'DLDWDD','0-0 0-3 2-2 3-0 2-2 1-1'],['AFC Wimbledon',17,17,14,26,9,8,22,'DLWLWD','1-1 1-2 1-0 1-4 2-0 1-1']],
+['L1',['Doncaster',20,16,20,28,7,8,9,'WLLDLW','2-0 1-3 1-6 2-2 2-3 2-1'],['Bromley',23,17,17,39,9,12,21,'DLLWDD','1-4 2-3 1-0 1-1 0-3 2-2']],
+['L1',['Huddersfield',2,17,32,15,9,17,8,'WWDLWW','2-1 3-0 1-1 0-1 3-2 1-0'],['Leyton Orient',9,16,27,17,7,11,5,'LLWWWW','0-1 1-2 3-0 4-1 2-1 2-1']],
+['L1',['Luton',4,17,33,24,8,14,9,'WWDWDW','3-1 2-0 1-1 2-1 2-2 2-0'],['Wigan',18,18,17,26,9,7,14,'WDWWDD','3-2 0-0 2-1 2-1 1-1 1-1']],
+['L1',['Mansfield',16,16,21,22,8,11,10,'WLDDLL','4-1 0-2 0-0 1-1 0-1 0-2'],['Wycombe',14,17,29,32,9,15,18,'DWLDDD','1-1 2-0 3-4 1-1 2-2 2-2']],
+['L1',['MK Dons',12,17,30,24,9,21,12,'WWWDDD','4-1 6-1 6-2 1-1 0-0 1-1'],['Cambridge',8,17,26,25,8,11,11,'LDLLWW','2-3 1-1 0-3 0-3 2-1 3-0']],
+['L1',['Notts County',19,15,14,16,8,8,8,'WDWLDD','2-0 1-1 2-0 0-1 0-0 1-1'],['Plymouth',11,18,24,27,9,14,16,'WDLLDD','3-2 0-0 0-3 0-2 1-1 2-2']],
+['L1',['Oxford',3,17,31,18,9,17,8,'DWWDWD','1-1 2-0 4-3 2-2 2-1 1-1'],['Blackpool',21,17,19,27,8,5,11,'DLLDDL','1-1 0-1 1-2 1-1 0-0 0-2']],
+['L1',['Peterborough',22,17,16,28,8,7,12,'DLWLLD','1-1 0-2 2-0 1-2 1-2 1-1'],['Barnsley',24,17,16,33,9,7,18,'DLLLLD','1-1 1-2 1-2 0-3 0-2 2-2']],
+['CH',['Blackburn',13,20,29,30,10,17,12,'WDWWLD','2-1 2-2 1-0 1-0 1-3 2-2'],['Derby',23,20,18,36,10,8,21,'WLLDDW','3-1 0-2 0-3 0-0 1-1 3-0']],
+['CH',['Cardiff',18,20,32,39,10,24,19,'WLLLWD','5-4 1-2 0-4 0-3 3-2 1-1'],['Southampton',7,20,36,21,10,11,15,'LWDWLD','0-1 2-0 1-1 2-0 1-4 1-1']],
+['CH',['Charlton',16,20,20,29,10,13,8,'WLWLWL','2-1 1-2 4-0 0-1 2-1 0-2'],['Swansea',6,20,33,26,10,16,19,'LDLWWL','1-2 2-2 1-2 3-0 4-2 1-2']],
+['CH',['Portsmouth',12,20,23,22,10,15,15,'LDWLLW','1-2 1-1 1-0 0-1 0-2 1-0'],['Birmingham',5,20,36,24,10,12,9,'WLWLLD','2-1 0-1 2-0 2-4 1-2 3-3']],
+['CH',['Sheffield Utd',9,20,30,24,10,15,9,'LWDDDD','1-2 4-0 1-1 1-1 1-1 2-2'],['Burnley',22,20,27,37,10,16,22,'DLDLDD','4-5 2-2 0-2 1-0 1-1 1-1']],
+['CH',['West Ham',14,20,40,28,10,20,14,'LDLWDL','1-2 1-1 0-1 1-0 1-1 0-2'],['Bristol City',20,20,19,35,10,12,17,'LLDLLL','0-5 0-2 1-1 0-1 2-4 0-3']],
+['CH',['Wolves',1,20,36,20,10,22,9,'DWWDWW','1-1 2-1 3-0 0-0 4-1 1-0'],['Millwall',17,20,28,34,10,11,21,'LLLLWD','0-3 0-1 1-2 0-1 2-1 2-2']],
+['PL',['Fulham',16,14,15,18,6,8,10,'DDDLDD',''],['Brentford',6,14,26,13,6,10,8,'WLWWDD','']],
+['PL',['Ipswich',17,14,18,28,6,8,9,'DLLDLL',''],['Newcastle',12,14,18,20,6,8,9,'LDDWWL','']],
+['PL',['Liverpool',3,14,21,15,7,10,7,'LWWDWL',''],['Leeds',5,14,19,12,7,7,8,'DLWWLW','']]
+];
+const MK=['Over 0.5','Over 1.5','Over 2.5','BTTS','BTTS & Over 2.5','Home win','Home win & Over 2.5','Away win','Away win & Over 2.5'];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const T=o=>{const g=(o[9]||'').split(' ').filter(Boolean).map(x=>x.split('-').map(Number));return {n:o[0],pos:o[1],P:o[2],F:o[3],A:o[4],vP:o[5],vF:o[6],vA:o[7],f:o[8],g6:g.length?g.reduce((t,[a,b])=>t+a+b,0)/g.length:null,b6:g.length?g.filter(([a,b])=>a&&b).length:null,s6:g.length?g.filter(([a])=>a).length:null}};
+const fact=k=>{let r=1;for(let i=2;i<=k;i++)r*=i;return r};
+const pois=(l,k)=>Math.exp(-l)*l**k/fact(k);
+const r1=x=>Math.round(x*10)/10, r2=x=>(Math.round(x*100)/100).toFixed(2);
+const wins=(f,n)=>[...f.slice(-n)].filter(c=>c==='W').length;
+const unbeaten=(f,n)=>!f.slice(-n).includes('L');
+
+function model(L,h,a){
+  const lh=(h.vF/h.vP+a.vA/a.vP)/2, la=(a.vF/a.vP+h.vA/h.vP)/2;
+  const p={o05:0,o15:0,o25:0,btts:0,bo25:0,hw:0,ho25:0,aw:0,ao25:0};
+  for(let i=0;i<=10;i++)for(let j=0;j<=10;j++){
+    const q=pois(lh,i)*pois(la,j),t=i+j;
+    if(t>0)p.o05+=q;if(t>1)p.o15+=q;if(t>2)p.o25+=q;
+    if(i&&j){p.btts+=q;if(t>2)p.bo25+=q}
+    if(i>j){p.hw+=q;if(t>2)p.ho25+=q}
+    if(j>i){p.aw+=q;if(t>2)p.ao25+=q}
+  }
+  const pr=[p.o05,p.o15,p.o25,p.btts,p.bo25,p.hw,p.ho25,p.aw,p.ao25];
+  // shrink toward 50/50 so we never promise shorter prices than a bookie would
+  return {lh,la,pr,odds:pr.map(x=>Math.max(1.01,1/((.5+(x-.5)*.85)*1.07)))};
+}
+const FR=[[1,100],[1,50],[1,33],[1,25],[1,20],[1,16],[1,14],[1,12],[1,10],[1,9],[1,8],[1,7],[2,13],[1,6],[2,11],[1,5],[2,9],[1,4],[2,7],[3,10],[1,3],[4,11],[2,5],[4,9],[1,2],[8,15],[4,7],[8,13],[4,6],[8,11],[4,5],[5,6],[10,11],[1,1],[11,10],[6,5],[5,4],[11,8],[6,4],[13,8],[7,4],[15,8],[2,1],[9,4],[5,2],[11,4],[3,1],[10,3],[7,2],[4,1],[9,2],[5,1],[11,2],[6,1],[13,2],[7,1],[15,2],[8,1],[9,1],[10,1],[11,1],[12,1],[14,1],[16,1],[20,1]];
+function frac(d){const x=d-1;if(x>=20)return Math.round(x)+'/1';let b=FR[0];for(const f of FR)if(Math.abs(f[0]/f[1]-x)<Math.abs(b[0]/b[1]-x))b=f;return b[0]+'/'+b[1]}
+const ord=n=>{const v=n%100;return v>10&&v<14?'th':(['th','st','nd','rd'][n%10]||'th')};
+
+// graded past weeks: legs = [home, away, suggested market, rank, hit 1/0, final score], in app rank order
+const HISTORY=[];
+const ROWS=FX.map(([L,ho,ao],i)=>{
+  const h=T(ho),a=T(ao),av=AVG[L];
+  const hg=(h.F+h.A)/h.P, ag=(a.F+a.A)/a.P;
+  const hv=(h.vF+h.vA)/h.vP, avn=(a.vF+a.vA)/a.vP;
+  const hs=h.vF/h.vP, hc=h.vA/h.vP, as=a.vF/a.vP, ac=a.vA/a.vP;
+  const leak=a.A/a.P>=av*1.15||ac>=av*1.3;
+  const aPoor=wins(a.f,6)<=1;
+  const sc=(x,lo,hi)=>Math.max(0,Math.min(1,(x-lo)/(hi-lo)));
+  const m=model(L,h,a),P=m.pr;
+  const pts=f=>[...f].reduce((t,c)=>t+(c==='W'?3:c==='D'?1:0),0);
+  // his thinking: higher home side v weak/leaky visitor = back the home win; BTTS when both score AND both concede at that venue
+  const nT=L==='PL'?20:24;
+  const homeWin=h.pos<a.pos&&hs>=av&&((h.pos<=nT/2&&(leak||aPoor))||(a.pos>nT*.75&&aPoor&&a.pos-h.pos>=5));
+  // BTTS only when BOTH genuinely score at this venue (above league average) and recent games back it up; a leaky side that doesn't score much = Over 1.5
+  const recentOk=h.b6==null||a.b6==null||Math.min(h.b6,a.b6)>=2;
+  const bttsOk=hs>=av*1.0&&as>=av*.8&&hc>=av*.75&&ac>=av*.6&&recentOk;
+  const b6=(h.b6??-1)+(a.b6??-1);
+  let s=1,spicy='',why='';
+  if(homeWin&&P[5]>=.45){
+    s=5;why=`${h.pos}${ord(h.pos)}-placed ${h.n} at home. ${a.n} ${aPoor?`${wins(a.f,6)} win${wins(a.f,6)===1?'':'s'} in 6`:`concede ${r1(ac)} a game away`}.`;
+    if(P[6]>=.4)spicy=`${h.n} win & Over 2.5 ${frac(m.odds[6])}`;
+  }else if(a.pos<h.pos-8&&P[7]>=.5&&wins(h.f,6)<=1){
+    s=7;why=`${a.pos}${ord(a.pos)}-placed ${a.n} away at a side with ${wins(h.f,6)} win${wins(h.f,6)===1?'':'s'} in 6.`;
+  }else if(bttsOk&&P[3]>=.52){
+    s=3;why=`${h.n} score ${r1(hs)} and concede ${r1(hc)} a game at home. ${a.n} score ${r1(as)} and concede ${r1(ac)} away.`;
+    if(P[4]>=.47)spicy=`BTTS & Over 2.5 ${frac(m.odds[4])}`;
+  }else{
+    if(P[4]>=.47&&hs>=av*.9&&as>=av*.9)spicy=`BTTS & Over 2.5 ${frac(m.odds[4])}`;
+    s=1;why=hc>=av*1.1&&hs<av?`${h.n} concede ${r1(hc)} a game at home and get a lift from the home crowd. ${a.n} away games average ${r1(avn)}.`:`${h.n} home games average ${r1(hv)} goals, ${a.n} away games ${r1(avn)}. A safe goals leg.`;
+  }
+  const res=s>=5;
+  const g6=(h.g6!=null&&a.g6!=null)?(h.g6+a.g6)/2:(hg+ag)/2;
+  const gap=h.pos-a.pos;
+  const d=[
+    sc((h.F/h.P+a.F/a.P)/(2*av),.75,1.25),
+    sc((h.A/h.P+a.A/a.P)/(2*av),.75,1.25),
+    sc((hv+avn)/(4*av),.7,1.15),
+    res?sc(s===7?gap:-gap,2,14):gap>0?.5+.5*Math.min(gap,10)/10:(h.pos<=nT/3&&leak?.8:Math.max(0,.4-Math.abs(gap)*.04)),
+    res?sc((pts(s===7?a.f:h.f)-pts(s===7?h.f:a.f))/18,-.1,.45):(s===3&&h.b6!=null&&a.b6!=null?sc(b6/12,.3,.75):sc(g6/(2*av),.75,1.25))
+  ];
+  const BX=['Goals scored','Goals conceded','Home & away','Table',res?'Result form':'Goal form'];
+  const BT=[
+    `${h.F+a.F} scored between them, ${r2((h.F/h.P+a.F/a.P))}/g (avg ${r2(2*av)})`,
+    `${h.A+a.A} conceded between them, ${r2((h.A/h.P+a.A/a.P))}/g (avg ${r2(2*av)})`,
+    `${h.n} home games ${r1(hv)}/g, ${a.n} away games ${r1(avn)}/g (avg ${r1(2*av)})`,
+    res?`${Math.abs(gap)} places between them`:gap>0?`Home side ${gap} places lower, should be open`:(h.pos<=nT/3&&leak?`Strong home side v leaky away side`:`Home side ${-gap} places higher`),
+    res?`${h.n} ${wins(h.f,6)} win${wins(h.f,6)===1?'':'s'} in 6, ${a.n} ${wins(a.f,6)} win${wins(a.f,6)===1?'':'s'} in 6`:(h.g6!=null&&a.g6!=null?`Last 6: ${h.n} games ${r1(h.g6)}/g, BTTS ${h.b6}/6. ${a.n} ${r1(a.g6)}/g, BTTS ${a.b6}/6`:`Season goals ${r1(hg)}/g and ${r1(ag)}/g`)
+  ];
+  // standout stat: the most extreme venue number against the league norm
+  const C=[
+    [hv/(2*av)*1.2,r1(hv),`goals a game in ${h.n} home matches`],
+    [avn/(2*av)*1.2,r1(avn),`goals a game in ${a.n} away matches`],
+    [hs/av,r1(hs),`goals a game scored by ${h.n} at home`],
+    [as/av,r1(as),`goals a game scored by ${a.n} away`],
+    [hc/av,r1(hc),`goals a game conceded by ${h.n} at home`],
+    [ac/av,r1(ac),`goals a game conceded by ${a.n} away`]
+  ].sort((x,y)=>y[0]-x[0])[0];
+  const cp=s===5?P[6]:s===7?P[8]:P[4];
+  // goal tally is his No.1 signal: it counts double in the ranking on top of the 5-pillar score
+  const tr=Math.max(0,Math.min(1,((hg+ag)/2/(2*av)-.85)/(1.25-.85)));
+  return {cp,tr,rk:d.reduce((t,x)=>t+x,0)+2*tr,i,L,h,a,d,BX,BT,n:d.reduce((t,x)=>t+x,0),g:hg+ag,m,s,spicy,why,st:C,hv,avn};
+}).sort((x,y)=>y.rk-x.rk);
+// only the 3 strongest combo shouts keep a 'feeling brave' line
+{const keep=new Set(ROWS.filter(r=>r.spicy).sort((x,y)=>y.cp-x.cp).slice(0,3));for(const r of ROWS)if(!keep.has(r))r.spicy='';}
+
+let tab='r',slip=[],stake=3;
+try{const s=JSON.parse(localStorage.getItem('acca-'+WEEK)||'null');if(s){slip=s.slip||[];stake=s.stake||3}}catch(e){}
+const save=()=>{try{localStorage.setItem('acca-'+WEEK,JSON.stringify({slip,stake}))}catch(e){}};
+const $=id=>document.getElementById(id);
+const mkName=(r,k)=>MK[k].replace('Home',r.h.n).replace('Away',r.a.n);
+$('sub').textContent=`${DATE}.`;$('nfx').textContent=`${FX.length} Fixtures.`;
+const top=ROWS.filter(r=>r.n>=3.5).length;
+$('intro').innerHTML=`<span class="pill">${top} scoring 3.5+</span><span class="pill">${ROWS.filter(r=>r.n>=3&&r.n<3.5).length} scoring 3 to 3.5</span><span class="pill">Tables to ${esc(TABLES)}</span>`;
+const open=new Set();
+
+function draw(){
+  $('list').innerHTML=ROWS.map(r=>{
+    const on=slip.some(x=>x.i===r.i);
+    const row=(t,p,v)=>`<tr><td>${esc(t.n)}</td><td>${t.pos}</td><td>${t.F}</td><td>${t.A}</td><td>${r1((t.vF+t.vA)/t.vP)}</td><td class="f">${t.f}</td></tr>`;
+    const K=[1,2,3,5,7];
+    return `<details data-i="${r.i}"${open.has(r.i)?' open':''}>
+      <summary>
+        <span class="fx">${esc(r.h.n)} <em>v</em> ${esc(r.a.n)}</span>
+        <span class="score m" aria-label="score ${r.n.toFixed(1)} of 5"><span class="bars">${r.d.map(y=>`<i><b style="height:${Math.round(y*100)}%"></b></i>`).join('')}</span>${r.n.toFixed(1)}</span>
+        <span class="bet m"><b>${esc(mkName(r,r.s))}</b> · ${frac(r.m.odds[r.s])} · ${LN[r.L]}</span>
+        <span class="added m">${on?'On slip':''}</span>
+      </summary>
+      <div class="body">
+        <div class="big"><b>${r.st[1]}</b><span class="m">${esc(r.st[2])}. League avg ${r.st[2].includes('matches')?r2(2*AVG[r.L]):r2(AVG[r.L])}.</span></div>
+        <p class="why">${esc(r.why)}</p>
+        <div class="tal m">${[r.h,r.a].map(t=>`<span><em>${esc(t.n)}</em><b>${t.F+t.A}</b></span>`).join('')}</div>
+        <table class="m"><thead><tr><th>Team</th><th>Pos</th><th>F</th><th>A</th><th>Venue/g</th><th>Form</th></tr></thead><tbody>${row(r.h)}${row(r.a)}</tbody></table>
+        <div class="boxes m">${r.d.map((y,k)=>`<div><span class="lab">${r.BX[k]}</span><span class="meter"><b style="width:${Math.round(y*100)}%"></b></span><span class="t">${esc(r.BT[k])}</span></div>`).join('')}</div>
+        <div class="mk m">${K.map(k=>`<span><u>${esc(MK[k].replace('Home win','Home').replace('Away win','Away'))}</u><em>${Math.round(r.m.pr[k]*100)}%</em>${frac(r.m.odds[k])}</span>`).join('')}<span><u>Over 0.5</u><em>${Math.round(r.m.pr[0]*100)}%</em>${frac(r.m.odds[0])}</span></div>
+        ${r.spicy?`<span class="brave m">Feeling brave: ${esc(r.spicy)}</span>`:''}
+        <button class="add${on?' on':''}" data-add="${r.i}">${on?'ADDED':'ADD'}</button>
+      </div>
+    </details>`}).join('');
+}
+$('list').addEventListener('toggle',e=>{const i=+e.target.dataset.i;e.target.open?open.add(i):open.delete(i)},true);
+$('list').onclick=e=>{const b=e.target.closest('[data-add]');if(!b)return;const i=+b.dataset.add,k=slip.findIndex(x=>x.i===i);
+  if(k>=0)slip.splice(k,1);else{if(slip.length>=10)return;slip.push({i,s:ROWS.find(r=>r.i===i).s})}save();draw();drawSlip()};
+
+function totals(){const tot=slip.reduce((p,x)=>p*ROWS.find(r=>r.i===x.i).m.odds[x.s],1);return {tot,ret:slip.length?tot*stake:0}}
+function head(){const {tot,ret}=totals();$('tn').textContent=slip.length;$('ret').textContent='£'+ret.toFixed(2);
+  $('sinfo').innerHTML=slip.length?`<span class="pill">${slip.length} legs</span><span class="pill">${frac(tot)}</span><span class="pill">${ret<50?'Under £50':ret>200?'Big one':'In the zone'}</span>`:`<span class="pill">Empty</span>`}
+function drawSlip(){
+  head();
+  $('legs').innerHTML=slip.length?slip.map(x=>{const r=ROWS.find(z=>z.i===x.i);return `<div class="leg">
+    <div class="lh"><span>${esc(r.h.n)} v ${esc(r.a.n)}</span><button class="m" data-rm="${r.i}">Remove</button></div>
+    <div class="lm m"><span id="mk${r.i}">${esc(mkName(r,x.s))}</span><span id="od${r.i}">${frac(r.m.odds[x.s])} · ${Math.round(r.m.pr[x.s]*100)}%</span></div>
+    <input type="range" min="0" max="8" step="1" value="${x.s}" data-sl="${r.i}" aria-label="Market for ${esc(r.h.n)} v ${esc(r.a.n)}"></div>`}).join(''):'<p class="empty m">Open a fixture in Research and tap Add to slip.</p>';
+}
+$('legs').oninput=e=>{const i=e.target.dataset.sl;if(i==null)return;const x=slip.find(z=>z.i===+i);x.s=+e.target.value;save();
+  const r=ROWS.find(z=>z.i===x.i);$('mk'+i).textContent=mkName(r,x.s);$('od'+i).textContent=frac(r.m.odds[x.s])+' · '+Math.round(r.m.pr[x.s]*100)+'%';head()};
+$('legs').onclick=e=>{const i=e.target.dataset.rm;if(i==null)return;slip=slip.filter(x=>x.i!==+i);save();draw();drawSlip()};
+$('stake').value=stake;$('stake').oninput=e=>{stake=Math.max(0,+e.target.value||0);save();head()};
+$('clr').onclick=()=>{slip=[];save();draw();drawSlip()};
+const setTab=t=>{tab=t;$('t-r').setAttribute('aria-selected',t==='r');$('t-s').setAttribute('aria-selected',t==='s');$('research').hidden=t!=='r';$('slip').hidden=t!=='s'};
+$('t-r').onclick=()=>setTab('r');$('t-s').onclick=()=>setTab('s');
+draw();drawSlip();
+{const all=HISTORY.flatMap(w=>w.legs);
+ if(!all.length){$('track').innerHTML='<div class="trb m">First results come in tonight, once today\u2019s 3pm games finish. Every pick gets marked right or wrong, and the hit rates build up week by week.</div>'}
+ else{const hit=all.filter(l=>l[4]).length;
+  const by=k=>{const g=all.filter(l=>l[2].startsWith(k)||(k==='Win'&&/win$/.test(l[2])));return g.length?`<span class="pill">${k} ${g.filter(l=>l[4]).length}/${g.length}</span>`:''};
+  const t10=HISTORY.map(w=>{const t=w.legs.slice(0,10);const h=t.filter(l=>l[4]).length;return `<div class="wk m"><span>${esc(w.w)}</span><span>Top 10: ${h}/${t.length}${h===t.length?' \u00b7 acca landed':''}</span></div>`}).join('');
+  $('track').innerHTML=`<div class="trb"><div class="big"><b>${Math.round(hit/all.length*100)}%</b><span class="m">of ${all.length} picks landed across ${HISTORY.length} week${HISTORY.length===1?'':'s'}.</span></div><div class="trm m">${by('Over 1.5')}${by('BTTS')}${by('Win')}</div>${t10}</div>`;
+  $('trs').textContent='Graded every Saturday.'}}
+
+}
+</script>
+</body>
+</html>
