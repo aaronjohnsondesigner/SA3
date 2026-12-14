@@ -33,7 +33,7 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid
 .wrap{max-width:560px;margin:auto;padding:28px 20px 60px}
 header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:28px}
 header h1{font-size:19px;font-weight:500;margin:0;line-height:1.2}
-header{display:block;position:relative}#rf{margin-top:12px;min-height:32px;padding:0 12px;border-radius:6px;border:0;background:var(--card);cursor:pointer}header h1{display:grid;grid-template-columns:1fr auto;column-gap:12px}header h1 .r{text-align:right}header h1 .g{color:var(--mute)}
+header{display:block;position:relative}#nxh{color:var(--mute);margin:8px 0 0}.hb{display:flex;gap:6px;margin-top:12px}#nx{display:inline-flex;align-items:center;min-height:32px;padding:0 12px;border-radius:6px;background:var(--card);color:var(--ink);text-decoration:none}#rf{min-height:32px;padding:0 12px;border-radius:6px;border:0;background:var(--card);cursor:pointer}header h1{display:grid;grid-template-columns:1fr auto;column-gap:12px}header h1 .r{text-align:right}header h1 .g{color:var(--mute)}
 .tabs{display:flex;gap:6px}
 .tabs button{min-height:36px;padding:0 14px;border-radius:18px;border:0;background:var(--card);cursor:pointer}
 .tabs button[aria-selected=true]{background:var(--ink);color:var(--bg)}
@@ -42,7 +42,8 @@ header{display:block;position:relative}#rf{margin-top:12px;min-height:32px;paddi
 <div class="wrap">
 <header>
   <h1 id="hd"><span>Saturday Acca.</span><span class="r">3pm.</span><span class="g" id="sub">Sat 12 Dec.</span><span class="g r" id="nfx"></span></h1>
-  <button id="rf" class="m" type="button">Refresh</button>
+  <div class="hb"><button id="rf" class="m" type="button">Refresh</button><a id="nx" class="m" href="https://claude.ai/code/session_012j5Jo4j37bgGveS8aWjLNp">Get next week early</a></div>
+  <p id="nxh" class="m" hidden>Claude will open. Send “next week” and the app updates in about 10 minutes.</p>
   <div class="tabs" role="tablist">
     <button role="tab" id="t-r" aria-selected="true">Research</button>
     <button role="tab" id="t-s" aria-selected="false">Slip<b class="m" id="tn">0</b></button>
@@ -331,7 +332,7 @@ const setTab=t=>{tab=t;$('t-r').setAttribute('aria-selected',t==='r');$('t-s').s
 $('t-r').onclick=()=>setTab('r');$('t-s').onclick=()=>setTab('s');
 draw();drawSlip();
 // home-screen apps have no pull-to-refresh: the button (and coming back after an hour) loads a fresh copy, past GitHub's cache
-{const go=()=>{try{location.replace(location.pathname+'?t='+Date.now())}catch(e){location.reload()}};$('rf').onclick=go;const t0=Date.now();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&Date.now()-t0>36e5)go()})}
+{const go=()=>{try{location.replace(location.pathname+'?t='+Date.now())}catch(e){location.reload()}};$('rf').onclick=go;$('nx').addEventListener('click',()=>{$('nxh').hidden=false});const t0=Date.now();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&Date.now()-t0>36e5)go()})}
 {const all=HISTORY.flatMap(w=>w.legs);
  if(!all.length){$('track').innerHTML='<div class="trb m">First results come in tonight, once today\u2019s 3pm games finish. Every pick gets marked right or wrong, and the hit rates build up week by week.</div>'}
  else{const hit=all.filter(l=>l[4]).length;
