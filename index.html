@@ -98,10 +98,10 @@ tbody tr{border-top:1px solid var(--off)}
 .mk em{font-style:normal;font-size:15px;color:var(--ink)}
 .add{border-radius:4px!important;letter-spacing:.08em}
 .tal{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:-6px}
-.tal span{background:var(--chip);border-radius:8px;padding:10px 12px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
-.tal em{font-style:normal;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.tal b{font:400 26px/1 Inter,sans-serif;letter-spacing:-.03em}
-.tal i{font-style:normal;display:grid;gap:4px;min-width:0}.tal .rt{text-align:right;justify-items:end}.tal small{color:var(--mute);font-size:11px}.tal span{align-items:center}
+.tal span{background:var(--chip);border-radius:8px;padding:10px 12px;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:8px;row-gap:2px;align-items:baseline}
+.tal em{font:500 15px/1.2 Inter,sans-serif;font-style:normal;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;letter-spacing:-.01em}
+.tal b{font:400 26px/1 Inter,sans-serif;letter-spacing:-.03em;text-align:right}
+.tal small{color:var(--mute);font-size:11px;white-space:nowrap}.tal .rt{text-align:right}
 th+th,td+td{padding-left:14px}
 .trh{font-size:19px;font-weight:500;margin:36px 0 14px;line-height:1.2}
 .trh span{display:block;color:var(--mute)}
@@ -301,7 +301,7 @@ function draw(){
       <div class="body">
         <div class="big"><b>${r.st[1]}</b><span class="m">${esc(r.st[2])}. League avg ${r.st[2].includes('matches')?r2(2*AVG[r.L]):r2(AVG[r.L])}.</span></div>
         <p class="why">${esc(r.why)}</p>
-        <div class="tal m">${[r.h,r.a].map(t=>{const all=TALLY[r.L]||[],v=t.F+t.A,rk=1+all.filter(x=>x>v).length,tie=all.filter(x=>x===v).length>1,avg=all.length?Math.round(all.reduce((p,x)=>p+x,0)/all.length):null;return `<span><i><em>${esc(t.n)}</em><small>${tie?'=':''}${rk}${ord(rk)} for goals</small></i><i class="rt"><b>${v}</b>${avg!=null?`<small>avg ${avg}</small>`:''}</i></span>`}).join('')}</div>
+        <div class="tal m">${[r.h,r.a].map(t=>{const all=TALLY[r.L]||[],v=t.F+t.A,rk=1+all.filter(x=>x>v).length,tie=all.filter(x=>x===v).length>1,avg=all.length?Math.round(all.reduce((p,x)=>p+x,0)/all.length):null;return `<span><em>${esc(t.n)}</em><b>${v}</b><small>${tie?'=':''}${rk}${ord(rk)}</small><small class="rt">${avg!=null?`avg ${avg}`:''}</small></span>`}).join('')}</div>
         <table class="m"><thead><tr><th>Team</th><th>Pos</th><th>F</th><th>A</th><th>Venue/g</th><th>Form</th></tr></thead><tbody>${row(r.h)}${row(r.a)}</tbody></table>
         <div class="boxes m">${r.d.map((y,k)=>`<div><span class="lab">${r.BX[k]}</span><span class="meter"><b style="width:${Math.round(y*100)}%"></b></span><span class="t">${esc(r.BT[k])}</span></div>`).join('')}</div>
         <div class="mk m">${K.map(k=>`<span><u>${esc(MK[k].replace('Home win','Home').replace('Away win','Away'))}</u><em>${Math.round(r.m.pr[k]*100)}%</em>${frac(r.m.odds[k])}</span>`).join('')}<span><u>Over 0.5</u><em>${Math.round(r.m.pr[0]*100)}%</em>${frac(r.m.odds[0])}</span></div>
