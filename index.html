@@ -101,6 +101,7 @@ tbody tr{border-top:1px solid var(--off)}
 .tal span{background:var(--chip);border-radius:8px;padding:10px 12px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
 .tal em{font-style:normal;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tal b{font:400 26px/1 Inter,sans-serif;letter-spacing:-.03em}
+.tal i{font-style:normal;display:grid;gap:4px;min-width:0}.tal .rt{text-align:right;justify-items:end}.tal small{color:var(--mute);font-size:11px}.tal span{align-items:center}
 th+th,td+td{padding-left:14px}
 .trh{font-size:19px;font-weight:500;margin:36px 0 14px;line-height:1.2}
 .trh span{display:block;color:var(--mute)}
@@ -115,7 +116,7 @@ th+th,td+td{padding-left:14px}
   <div id="list"></div>
   <h2 class="trh">Track record.<span id="trs">Graded every Saturday.</span></h2>
   <div id="track"></div>
-  <p class="foot m">Score out of 5 across goals scored, goals conceded, home and away, table and form. Form measures goals for goal bets, results for win bets. Odds are model estimates and run a touch short of a bookie, so Sky usually pays a bit more. Form reads oldest to latest.</p>
+  <p class="foot m">Ranked by score out of 5 across goals scored, goals conceded, home and away, table and form. Form measures goals for goal bets, results for win bets. Odds are model estimates and run a touch short of a bookie, so Sky usually pays a bit more. Form reads oldest to latest.</p>
   <button id="rf" class="m" type="button">Refresh</button>
 </section>
 
@@ -147,6 +148,8 @@ const DATE='Sat 19 Dec';
 const TABLES='12–14 Dec';
 // league average goals scored per team per game
 const AVG={PL:1.397,CH:1.413,L1:1.387,L2:1.356};
+// every team's goal tally (F+A) per league, for the 'rank for goals' and league-average lines
+const TALLY={L2:[56,51,56,51,44,56,48,58,45,29,57,55,65,56,54,60,61,48,51,33,44,43,46,53],L1:[48,53,54,61,34,50,60,59,52,56,45,52,62,34,47,62,44,43,31,50,44,58,50,49],CH:[64,58,51,52,61,61,62,57,54,70,69,73,47,46,60,76,51,64,57,56,55,55,67,58],PL:[37,50,39,36,41,31,57,50,41,42,35,31,38,35,49,35,35,49,51,56]};
 const LN={PL:'Premier League',CH:'Championship',L1:'League One',L2:'League Two'};
 // [name,pos,P,GF,GA,venueP,venueGF,venueGA,form oldest→latest,last-6 scores 'for-against']  home side uses home record, away side uses away record
 const FX=[
@@ -265,10 +268,11 @@ const ROWS=FX.map(([L,ho,ao],i)=>{
     [ac/av,r1(ac),`goals a game conceded by ${a.n} away`]
   ].sort((x,y)=>y[0]-x[0])[0];
   const cp=s===5?P[6]:s===7?P[8]:P[4];
+  {const sum=d.reduce((t,x)=>t+x,0);if(s===1){if(sum<2.5){const lo=d.map((x,k)=>[x,BX[k].toLowerCase()]).sort((x,y)=>x[0]-y[0]).slice(0,2).map(x=>x[1]);why=`Only ${sum.toFixed(1)} out of 5, weakest on ${lo[0]} and ${lo[1]}. Not a goals game, one to avoid.`}else if(sum<3)why=why.replace(' A safe goals leg.','')}}
   // goal tally is his No.1 signal: it counts double in the ranking on top of the 5-pillar score
   const tr=Math.max(0,Math.min(1,((hg+ag)/2/(2*av)-.85)/(1.25-.85)));
   return {cp,tr,rk:d.reduce((t,x)=>t+x,0)+2*tr,i,L,h,a,d,BX,BT,n:d.reduce((t,x)=>t+x,0),g:hg+ag,m,s,spicy,why,st:C,hv,avn};
-}).sort((x,y)=>y.rk-x.rk);
+}).sort((x,y)=>y.n-x.n||y.g-x.g);
 // only the 3 strongest combo shouts keep a 'feeling brave' line
 {const keep=new Set(ROWS.filter(r=>r.spicy).sort((x,y)=>y.cp-x.cp).slice(0,3));for(const r of ROWS)if(!keep.has(r))r.spicy='';}
 
@@ -297,7 +301,7 @@ function draw(){
       <div class="body">
         <div class="big"><b>${r.st[1]}</b><span class="m">${esc(r.st[2])}. League avg ${r.st[2].includes('matches')?r2(2*AVG[r.L]):r2(AVG[r.L])}.</span></div>
         <p class="why">${esc(r.why)}</p>
-        <div class="tal m">${[r.h,r.a].map(t=>`<span><em>${esc(t.n)}</em><b>${t.F+t.A}</b></span>`).join('')}</div>
+        <div class="tal m">${[r.h,r.a].map(t=>{const all=TALLY[r.L]||[],v=t.F+t.A,rk=1+all.filter(x=>x>v).length,tie=all.filter(x=>x===v).length>1,avg=all.length?Math.round(all.reduce((p,x)=>p+x,0)/all.length):null;return `<span><i><em>${esc(t.n)}</em><small>${tie?'=':''}${rk}${ord(rk)} for goals</small></i><i class="rt"><b>${v}</b>${avg!=null?`<small>avg ${avg}</small>`:''}</i></span>`}).join('')}</div>
         <table class="m"><thead><tr><th>Team</th><th>Pos</th><th>F</th><th>A</th><th>Venue/g</th><th>Form</th></tr></thead><tbody>${row(r.h)}${row(r.a)}</tbody></table>
         <div class="boxes m">${r.d.map((y,k)=>`<div><span class="lab">${r.BX[k]}</span><span class="meter"><b style="width:${Math.round(y*100)}%"></b></span><span class="t">${esc(r.BT[k])}</span></div>`).join('')}</div>
         <div class="mk m">${K.map(k=>`<span><u>${esc(MK[k].replace('Home win','Home').replace('Away win','Away'))}</u><em>${Math.round(r.m.pr[k]*100)}%</em>${frac(r.m.odds[k])}</span>`).join('')}<span><u>Over 0.5</u><em>${Math.round(r.m.pr[0]*100)}%</em>${frac(r.m.odds[0])}</span></div>
