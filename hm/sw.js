@@ -1,4 +1,4 @@
-const C='hm-4811a3be73',F=['./','key.txt','data.bin','manifest.webmanifest','apple-touch-icon.png','icon-512.png'];
+const C='hm-c624426a17',F=['./','key.txt','data.bin','manifest.webmanifest','apple-touch-icon.png','icon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>Promise.all(F.map(f=>fetch(f,{cache:'reload'}).then(r=>{if(r.ok)return c.put(f,r);if(r.status!=404)throw Error(f)})))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('hm-')&&n!=C).map(n=>caches.delete(n)))).then(()=>self.clients.claim()))});
 // newest version when there is signal, saved copy after 3 seconds or offline
